@@ -48,16 +48,22 @@ function countFor(questionIds) {
   return setIdsFor(questionIds).reduce((sum, id) => sum + setBank.get(id).length, 0);
 }
 
-function makeSet(questionIds, target = Infinity) {
+function makeSet(questionIds, target = Infinity, shuffle = false) {
+  const setIds = setIdsFor(questionIds);
+  const orderedSets = shuffle ? shuffled(setIds) : setIds.sort((a, b) => {
+    const first = questions.get(setBank.get(a)[0]);
+    const second = questions.get(setBank.get(b)[0]);
+    return first.sourceUnit - second.sourceUnit || first.number - second.number;
+  });
   const ids = [];
-  for (const setId of shuffled(setIdsFor(questionIds))) {
+  for (const setId of orderedSets) {
     ids.push(...setBank.get(setId));
     if (ids.length >= target) break;
   }
   return ids;
 }
 
-const filters = { mode: 'unit', unit: 1, topic: null, size: '10' };
+const filters = { mode: 'unit', unit: 1, topic: null, size: '10', shuffle: false };
 let session = null;
 const selected = new Map();
 let view = 'home';
@@ -132,14 +138,19 @@ function renderHome() {
         <div class="tabs" role="group" aria-label="Practice scope">
           ${[['unit','By unit'], ['topic','By topic'], ['course','Whole course']].map(([value, label]) => `<button type="button" class="tab" data-mode="${value}" aria-pressed="${filters.mode === value}">${label}</button>`).join('')}
         </div>
-        ${filters.mode === 'course' ? '<p class="mixed">Draw a random set from all nine units.</p>' : `<div class="unit-list">${rows}</div>`}
+        ${filters.mode === 'course' ? '<p class="mixed">Practice questions from all nine units.</p>' : `<div class="unit-list">${rows}</div>`}
       </section>
       <section class="panel settings" aria-labelledby="set-title">
         <h2 id="set-title">Practice set</h2>
         <p class="selection subtle" aria-live="polite">${escapeHtml(options.name)}${availableCount ? `<br>${questionCount(availableCount)} available` : ''}</p>
         <label for="set-size">Questions per set</label>
         <select id="set-size" ${options.ids.length ? '' : 'disabled'}>${questionOptions.map(([value, label]) => `<option value="${value}" ${value === size ? 'selected' : ''}>${label}</option>`).join('')}</select>
-        <p class="set-note subtle">Questions that share material stay together.</p>
+        <label for="set-order">Question order</label>
+        <select id="set-order" ${options.ids.length ? '' : 'disabled'} aria-describedby="set-note">
+          <option value="pdf">Original PDF order</option>
+          <option value="shuffle" ${filters.shuffle ? 'selected' : ''}>Shuffle questions</option>
+        </select>
+        <p id="set-note" class="set-note subtle">Questions that share material stay together.</p>
         <button class="button primary" type="button" id="start" ${options.ids.length ? '' : 'disabled'}>Start practice <span aria-hidden="true">→</span></button>
         ${session && !session.done ? '<button class="button" type="button" id="resume">Resume last set</button>' : ''}
         ${!questions.size ? '<p class="feedback">Build the site with your PDFs to add the question bank. Follow the instructions in the repository.</p>' : ''}
@@ -244,7 +255,10 @@ function renderResults() {
   document.querySelector('#results-title').focus({ preventScroll: true });
 }
 
-app.addEventListener('change', event => { if (event.target.id === 'set-size') filters.size = event.target.value; });
+app.addEventListener('change', event => {
+  if (event.target.id === 'set-size') filters.size = event.target.value;
+  if (event.target.id === 'set-order') filters.shuffle = event.target.value === 'shuffle';
+});
 app.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || button.disabled) return;
@@ -280,7 +294,9 @@ app.addEventListener('click', event => {
     case 'start': {
       const options = optionsForFilters();
       const amount = document.querySelector('#set-size').value;
-      startSession(makeSet(options.ids, amount === 'all' ? Infinity : Number(amount)), options.name);
+      const ids = makeSet(options.ids, amount === 'all' ? Infinity : Number(amount), filters.shuffle);
+      filters.shuffle = false;
+      startSession(ids, options.name);
       break;
     }
     case 'resume': selected.clear(); renderQuestion(true); break;

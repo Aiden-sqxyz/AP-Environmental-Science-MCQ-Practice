@@ -136,6 +136,7 @@ body:has(#app:not([hidden])) { background: var(--paper); }
 .mixed { padding: 16px 12px 18px; border-bottom: 1px solid var(--line); color: var(--pine); }
 .selection { margin: 11px 0 17px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
 .settings label { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 670; }
+.settings label[for="set-order"] { margin-top: 14px; }
 #app select { display: block; width: 100%; background: var(--sheet); border: 1px solid #acae99; min-height: 43px; border-radius: 5px; padding: 5px 8px; }
 .settings .button { width: 100%; margin-top: 10px; }
 .settings #start { display: flex; align-items: center; justify-content: space-between; }

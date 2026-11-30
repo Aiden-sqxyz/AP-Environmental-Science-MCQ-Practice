@@ -1,8 +1,8 @@
 # APES MCQ Practice
 
-[Open APES MCQ Practice](https://apes-mcq-practice-aiden.humblecob8.chatgpt.site/)
+[Open APES MCQ Practice](https://aiden-sqxyz.github.io/AP-Environmental-Science-MCQ-Practice/)
 
-A personal AP Environmental Science multiple-choice practice site. Choose a numbered topic, a unit, or a randomized whole-course set. The site checks answers against the nine scoring guides, scores the set, and lets you retry missed questions. It saves the current session in the browser.
+A personal AP Environmental Science multiple-choice practice site. Choose a numbered topic, a unit, or a whole-course set, then practice in original booklet order or shuffle the questions. The site checks answers against the nine scoring guides, scores the set, and lets you retry missed questions. It saves the current session in the browser.
 
 The topic list follows College Board's [AP Environmental Science Course and Exam Description, effective fall 2026](https://apcentral.collegeboard.org/media/pdf/ap-environmental-science-course-and-exam-description.pdf). The source booklet remains visible inside each quiz. Unit filters follow the content tags, so a question can appear in a unit other than the one named in the original booklet.
 
@@ -20,6 +20,8 @@ python build_site.py APES-MCQ-Practice.html --pdfs /path/to/pdfs
 Open `APES-MCQ-Practice.html` in your browser. It includes the questions and figures and works offline. Keep this generated file with your personal study materials. The repository contains the app and build files.
 
 For a hosted build, add `--split-bank` and serve the generated HTML and `practice-bank.json` from the same directory. The homepage loads the practice bank when a visitor opens practice. To rebuild only the interface, pass an existing tagged bank with `--prepared-bank` in place of `--pdfs`.
+
+The GitHub Pages workflow fetches the prepared question bank from the original hosted build, generates `dist/index.html`, and publishes it with its own copy of the bank.
 
 The homepage uses `assets/delta.webp`, the supplied aerial-delta design recreated as a text-free image. All navigation, text, and atmospheric effects are written in HTML and CSS.
 
