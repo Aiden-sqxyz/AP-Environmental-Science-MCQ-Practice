@@ -33,11 +33,19 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Build APES Practice
+        run: |
+          bank_file="$(mktemp)"
+          trap 'rm -f "$bank_file"' EXIT
+          curl --fail --silent --show-error --location --retry 3 --max-time 90 \
+            --output "$bank_file" \
+            https://apes-mcq-practice-aiden.humblecob8.chatgpt.site/practice-bank.json
+          mkdir -p dist
+          python3 build_site.py dist/index.html --prepared-bank "$bank_file" --split-bank
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
