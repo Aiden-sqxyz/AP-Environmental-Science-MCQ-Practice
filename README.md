@@ -21,7 +21,7 @@ Open `APES-MCQ-Practice.html` in your browser. It includes the questions and fig
 
 For a hosted build, add `--split-bank` and serve the generated HTML and `practice-bank.json` from the same directory. The homepage loads the practice bank when a visitor opens practice. To rebuild only the interface, pass an existing tagged bank with `--prepared-bank` in place of `--pdfs`.
 
-The GitHub Pages workflow fetches the prepared question bank from the original hosted build, generates `dist/index.html`, and publishes it with its own copy of the bank.
+The GitHub Pages workflow fetches the prepared question bank from the current GitHub Pages deployment, generates `dist/index.html`, and publishes it with its own copy of the bank.
 
 The homepage uses `assets/delta.webp`, the supplied aerial-delta design recreated as a text-free image. All navigation, text, and atmospheric effects are written in HTML and CSS.
 

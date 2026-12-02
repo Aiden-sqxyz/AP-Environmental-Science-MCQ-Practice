@@ -236,16 +236,6 @@ body:has(#app:not([hidden])) { background: var(--paper); }
   #app :is(.button, .tab, .unit-row, .topic-row, .choice) { transition: none; }
 }
 
-@media (min-width: 1100px) {
-  .question-solo .quiz-item:not(:has(.source-image)) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 14px clamp(24px, 4vw, 60px);
-    align-items: start;
-  }
-  .question-solo .quiz-item:not(:has(.source-image)) .stem { margin-bottom: 0; }
-  .question-solo .quiz-item:not(:has(.source-image)) :is(.item-controls, .feedback) { grid-column: 2; margin-top: 0; }
-}
 @media (max-width: 760px) {
   .shell { width: calc(100% - 36px); }
   .workspace, .session-grid { grid-template-columns: 1fr; }
